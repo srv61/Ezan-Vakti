@@ -38,6 +38,7 @@ li{display:flex;justify-content:space-between;padding:14px 16px;border-bottom:1p
 li:last-child{border:0}
 li.on{background:var(--hl);font-weight:700;color:var(--ac)}
 li span:last-child{font-variant-numeric:tabular-nums}
+#res{display:flex;flex-direction:column;gap:6px;margin:0 0 8px}#res button{text-align:left;white-space:normal}#loc{font-size:22px}
 .note{color:var(--mut);font-size:12px;line-height:1.5;margin-top:14px}
 </style>
 </head>
@@ -46,13 +47,13 @@ li span:last-child{font-variant-numeric:tabular-nums}
 <h1>🕌 EZAN VAKTİ</h1>
 <div id="loc">…</div>
 <div id="date"></div>
-<div class="row"><button id="gps" class="p">📍 Konumum</button><input id="q" list="cl" placeholder="Şehir ara…" autocomplete="off"><button id="fav" aria-label="Favori">☆</button></div>
-<datalist id="cl"></datalist>
+<div class="row"><button id="gps" class="p">📍 Konumum</button><input id="q" placeholder="İlçe veya şehir ara…" autocomplete="off" autocapitalize="words"><button id="fav" aria-label="Favori">☆</button></div>
+<div id="res"></div>
 <div id="favs"></div>
 <section class="next"><small>Sıradaki vakit</small><div id="nn"></div><div id="cd"></div></section>
 <ul id="list"></ul>
 <div class="row"><button id="nt" style="flex:1">🔔 Bildirimleri aç</button><button id="sh" style="flex:1">↗ Paylaş</button></div>
-<p class="note" id="nm">Vakitler konumunuza göre cihazda hesaplanır (Diyanet’e göre ±1–3 dk fark olabilir). Bildirimler, uygulama açıkken gelir. Telefona kurmak için tarayıcı menüsünden “Ana ekrana ekle” seçin.</p>
+<p class="note" id="nm">[Sürüm 3] Dünyadaki tüm şehir ve Türkiye’deki ilçeler aranabilir (arama internet ister). Vakitler konumunuza göre cihazda hesaplanır (Diyanet’e göre ±1–3 dk fark olabilir). Bildirimler, uygulama açıkken gelir. Telefona kurmak için tarayıcı menüsünden “Ana ekrana ekle” seçin.</p>
 </main>
 <script>
 const TR="Europe/Istanbul";
@@ -97,17 +98,27 @@ function tick(){
 }
 function ping(a,b){try{navigator.vibrate&&navigator.vibrate([300,100,300]);if(navigator.serviceWorker&&navigator.serviceWorker.ready){navigator.serviceWorker.ready.then(r=>r.showNotification(a,{body:b})).catch(()=>new Notification(a,{body:b}))}else new Notification(a,{body:b})}catch(e){try{new Notification(a,{body:b})}catch(_){}}}
 function setLoc(c){loc=c;S("loc",c);fired={};build();tick()}
+async function rev(la,ln){try{const j=await(await fetch("https://api.bigdatacloud.net/data/reverse-geocode-client?localityLanguage=tr&latitude="+la+"&longitude="+ln)).json();const a=[j.locality||j.city,j.principalSubdivision].filter((x,i,r)=>x&&r.indexOf(x)===i);return a.length?a.join(", "):null}catch(e){return null}}
 function gps(){
  $("loc").textContent="Konum aranıyor…";
- if(!navigator.geolocation){$("nm").textContent="Bu cihaz konum desteklemiyor, listeden şehir seçin.";return build()}
- navigator.geolocation.getCurrentPosition(p=>{
+ if(!navigator.geolocation){$("nm").textContent="Bu cihaz konum desteklemiyor, arama ile seçin.";return build()}
+ navigator.geolocation.getCurrentPosition(async p=>{
   const la=p.coords.latitude,ln=p.coords.longitude;let best=null,bd=1e9;
   ALL.forEach(c=>{const dd=Math.hypot(c.lat-la,(c.lng-ln)*cos(la))*111;if(dd<bd){bd=dd;best=c}});
-  setLoc({n:bd<40?best.n+" (GPS)":"Konumum ("+la.toFixed(2)+", "+ln.toFixed(2)+")",lat:la,lng:ln,tz:Intl.DateTimeFormat().resolvedOptions().timeZone||TR});
- },()=>{$("nm").textContent="Konum izni alınamadı. Tarayıcı ayarlarından izin verin veya şehir seçin.";build();tick()},{enableHighAccuracy:false,timeout:12000,maximumAge:6e5});
+  const nm=await rev(la,ln)||(bd<40?best.n:"Konumum ("+la.toFixed(2)+", "+ln.toFixed(2)+")");
+  setLoc({n:nm+" (GPS)",lat:la,lng:ln,tz:Intl.DateTimeFormat().resolvedOptions().timeZone||TR});
+ },()=>{$("nm").textContent="Konum izni alınamadı. Ayarlardan izin verin veya arama ile seçin.";build();tick()},{enableHighAccuracy:false,timeout:12000,maximumAge:6e5});
 }
-$("cl").innerHTML=ALL.map(c=>`<option value="${c.n}">`).join("");
-$("q").onchange=e=>{const v=e.target.value.toLocaleLowerCase("tr").trim(),c=ALL.find(x=>x.n.toLocaleLowerCase("tr")===v)||ALL.find(x=>x.n.toLocaleLowerCase("tr").startsWith(v));if(c){setLoc(c);e.target.value="";e.target.blur()}};
+let st;
+function pick(c){setLoc(c);$("q").value="";$("res").innerHTML="";$("q").blur()}
+function showRes(r,msg){const box=$("res");box.innerHTML="";if(!r.length){const p=document.createElement("div");p.className="note";p.textContent=msg||"Sonuç bulunamadı.";box.appendChild(p)}r.forEach(c=>{const b=document.createElement("button");b.textContent=c.n;b.onclick=()=>pick(c);box.appendChild(b)})}
+async function search(v){
+ try{
+  const j=await(await fetch("https://geocoding-api.open-meteo.com/v1/search?count=12&language=tr&format=json&name="+encodeURIComponent(v))).json();
+  showRes((j.results||[]).map(x=>({n:[x.name,x.admin2&&x.admin2!==x.name?x.admin2:null,x.admin1&&x.admin1!==x.name?x.admin1:null,x.country].filter((y,i,a)=>y&&a.indexOf(y)===i).join(", "),lat:x.latitude,lng:x.longitude,tz:x.timezone||TR})));
+ }catch(e){const l=v.toLocaleLowerCase("tr");showRes(ALL.filter(c=>c.n.toLocaleLowerCase("tr").includes(l)).slice(0,8),"Arama servisine ulaşılamadı ("+(e&&e.message||e)+"). Yalnızca il ve büyük şehirler aranabiliyor.")}
+}
+$("q").oninput=e=>{clearTimeout(st);const v=e.target.value.trim();if(v.length<2){$("res").innerHTML="";return}st=setTimeout(()=>search(v),350)};
 $("gps").onclick=gps;
 $("fav").onclick=()=>{const i=favs.findIndex(f=>key(f)===key(loc));i>=0?favs.splice(i,1):favs.push(loc);S("favs",favs);build()};
 $("nt").onclick=async()=>{
@@ -120,7 +131,7 @@ $("nt").onclick=async()=>{
 $("sh").onclick=async()=>{const u=location.href,d={title:"Ezan Vakti",text:"Ezan Vakti uygulaması",url:u};try{if(navigator.share)await navigator.share(d);else{await navigator.clipboard.writeText(u);$("sh").textContent="✓ Bağlantı kopyalandı"}}catch(e){}};
 build();tick();setInterval(tick,1e3);
 if(!S("loc"))gps();
-if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js?v=3').catch(()=>{});
 </script>
 </body>
 </html>
