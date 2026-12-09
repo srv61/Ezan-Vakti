@@ -3,58 +3,83 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0f5c4a">
+<meta name="theme-color" content="#12161a">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Ezan Vakti">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="apple-mobile-web-app-title" content="Ezan Vakti">
 <title>Ezan Vakti</title>
 <style>
-:root{--bg:#f4f1e8;--card:#fff;--tx:#1d2b26;--mut:#6b7a73;--ac:#0f7a5f;--gold:#b8892b;--hl:#e3f3ec;--bd:#e2ddd0;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1a16;--card:#162620;--tx:#e8efe9;--mut:#8fa399;--ac:#3fc29a;--gold:#e0b45a;--hl:#1d3a2f;--bd:#25382f}}
-:root[data-theme="dark"]{--bg:#0e1a16;--card:#162620;--tx:#e8efe9;--mut:#8fa399;--ac:#3fc29a;--gold:#e0b45a;--hl:#1d3a2f;--bd:#25382f}
+:root{--bg:#12161a;--card:#1a1f24;--bd:#2a3037;--tx:#f2f5f7;--mut:#8b96a0;--ac:#3bb5ea;--dk:#06202e;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box}
-html,body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-main{max-width:480px;margin:0 auto;padding:14px 14px 28px}
-h1{font-size:15px;margin:0;color:var(--mut);font-weight:600;letter-spacing:.5px}
-#loc{font-size:26px;font-weight:700;margin:4px 0 0}
-#date{color:var(--mut);font-size:14px;margin-bottom:12px}
-.row{display:flex;gap:8px;margin:8px 0}
-button,input{font:inherit;border-radius:12px;border:1px solid var(--bd);background:var(--card);color:var(--tx);padding:10px 12px}
-button{cursor:pointer;white-space:nowrap}
-button.p{background:var(--ac);color:#fff;border-color:var(--ac)}
-input{flex:1;min-width:0}
-#favs{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 10px}
-.chip{padding:6px 12px;font-size:14px;border-radius:99px}
-.chip.on{background:var(--hl);border-color:var(--ac)}
-.next{background:var(--ac);color:#fff;border-radius:20px;padding:20px;text-align:center;margin:10px 0}
-.next small{opacity:.85;font-size:14px}
-#nn{font-size:20px;font-weight:600;margin-top:2px}
-#cd{font-size:44px;font-weight:700;font-variant-numeric:tabular-nums;margin-top:4px}
-ul{list-style:none;margin:0;padding:0;background:var(--card);border:1px solid var(--bd);border-radius:16px;overflow:hidden}
-li{display:flex;justify-content:space-between;padding:14px 16px;border-bottom:1px solid var(--bd);font-size:18px}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+button{font:inherit;color:inherit;background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:0 12px;height:44px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap}
+svg{width:22px;height:22px;flex:none}
+main{max-width:480px;margin:0 auto;height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));min-height:560px;display:flex;flex-direction:column;gap:9px;padding:10px 16px 12px;overflow:hidden}
+.top{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:1px;font-size:19px}
+.top svg{width:44px;height:34px;color:var(--ac)}
+.locr{display:flex;align-items:center;gap:8px;font-size:22px;font-weight:700;line-height:1.15}
+.locr svg{color:var(--ac)}
+.dr{display:flex;gap:8px;color:var(--mut);font-size:13px;line-height:1.3;margin-top:-4px}
+.dr svg{width:18px;height:18px;margin-top:1px}
+.row{display:flex;gap:8px;position:relative}
+#gps{background:var(--ac);color:var(--dk);border-color:var(--ac);font-weight:600}
+.sb{flex:1;min-width:0;display:flex;align-items:center;gap:8px;border:1px solid var(--bd);border-radius:14px;padding:0 12px;height:44px}
+.sb svg{color:var(--mut);width:20px;height:20px}
+input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:var(--tx);font:inherit;font-size:16px}
+#fav{width:44px;padding:0}#fav.on svg{fill:var(--ac);color:var(--ac)}
+#res{position:absolute;left:0;right:0;top:50px;z-index:10;background:var(--card);border:1px solid var(--bd);border-radius:14px;max-height:45vh;overflow:auto;display:flex;flex-direction:column}
+#res:empty{display:none}
+#res button{border:0;border-bottom:1px solid var(--bd);border-radius:0;height:auto;min-height:44px;padding:10px 14px;justify-content:flex-start;text-align:left;white-space:normal;background:transparent}
+#res .note{padding:12px 14px;color:var(--mut);font-size:13px}
+#favs{display:flex;gap:6px;flex-wrap:wrap}#favs:empty{display:none}
+.chip{height:32px;padding:0 12px;font-size:14px;border-radius:99px}.chip.on{border-color:var(--ac);color:var(--ac)}
+.next{background:var(--ac);color:#fff;border-radius:18px;padding:12px 14px;text-align:center}
+.next small{font-size:15px;opacity:.95}
+#nn{font-size:20px;font-weight:700;margin-top:2px}
+#cd{font-size:clamp(36px,12vw,48px);font-weight:800;font-variant-numeric:tabular-nums;line-height:1.1}
+ul{list-style:none;margin:0;padding:0;flex:1;min-height:0;display:flex;flex-direction:column;border:1px solid var(--bd);border-radius:16px;overflow:hidden}
+li{flex:1;min-height:34px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;font-size:17px;border-bottom:1px solid var(--bd)}
 li:last-child{border:0}
-li.on{background:var(--hl);font-weight:700;color:var(--ac)}
+li .l{display:flex;align-items:center;gap:14px}
 li span:last-child{font-variant-numeric:tabular-nums}
-#res{display:flex;flex-direction:column;gap:6px;margin:0 0 8px}#res button{text-align:left;white-space:normal}#loc{font-size:22px}
-.note{color:var(--mut);font-size:12px;line-height:1.5;margin-top:14px}
+li.on{background:var(--ac);color:var(--dk);font-weight:700}
+.two{display:flex;gap:8px}.two button{flex:1}
+#nm{color:#f0a860;font-size:12px;line-height:1.3}#nm:empty{display:none}
+.ev{display:flex;align-items:center;gap:12px;text-align:left;height:auto;padding:10px 12px;border-radius:18px;width:100%}
+.ev>svg{width:38px;height:38px;color:var(--tx)}
+.ev .c{flex:1;min-width:0;border-left:1px solid var(--bd);padding-left:12px}
+.ev .lb{font-size:11px;letter-spacing:.8px;color:var(--mut)}
+.ev .nn{font-size:19px;font-weight:700}
+.ev .m{font-size:13px;color:var(--mut)}
+.pill{background:var(--ac);color:var(--dk);font-weight:700;font-size:13px;padding:7px 11px;border-radius:12px;white-space:nowrap}
+.ev.today{border-color:var(--ac);box-shadow:0 0 0 1px var(--ac) inset}
+#dv{position:fixed;inset:0;background:var(--bg);overflow:auto;display:none;z-index:20;padding:calc(env(safe-area-inset-top,0px) + 12px) 16px calc(env(safe-area-inset-bottom,0px) + 16px)}
+#dv.on{display:block}
+.dvi{max-width:480px;margin:0 auto}
+.dvi h2{font-size:20px;margin:10px 0 12px}
+.er{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:12px 14px;margin-bottom:8px}
+.er b{font-size:17px}.er .m{font-size:13px;color:var(--mut)}
+.er.today{border-color:var(--ac)}
 </style>
 </head>
 <body>
 <main>
-<h1>🕌 EZAN VAKTİ</h1>
-<div id="loc">…</div>
-<div id="date"></div>
-<div class="row"><button id="gps" class="p">📍 Konumum</button><input id="q" placeholder="İlçe veya şehir ara…" autocomplete="off" autocapitalize="words"><button id="fav" aria-label="Favori">☆</button></div>
-<div id="res"></div>
+<div class="top"><svg viewBox="0 0 48 40" fill="currentColor" stroke="none"><path d="M8 3l2.4 10H5.6z"/><rect x="6" y="13" width="4" height="22"/><path d="M40 3l2.4 10h-4.8z"/><rect x="38" y="13" width="4" height="22"/><path d="M13 35c0-8 4.5-14 11-14s11 6 11 14z"/><path d="M24 7a4 4 0 1 0 3.2 6.4A3.2 3.2 0 1 1 24 7z"/><rect x="11" y="35" width="26" height="3"/></svg>EZAN VAKTİ</div>
+<div class="locr"><svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><span id="loc">…</span></div>
+<div class="dr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3v4M16 3v4M4 10h16"/></svg><span id="dt"></span></div>
+<div class="row"><button id="gps"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>Konumum</button><label class="sb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><input id="q" placeholder="İlçe veya şehir ara…" autocomplete="off" autocapitalize="words"></label><button id="fav" aria-label="Favori"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M12 3.5l2.6 5.5 6 .8-4.4 4.2 1.1 6-5.3-2.9-5.3 2.9 1.1-6L3.4 9.8l6-.8z"/></svg></button><div id="res"></div></div>
 <div id="favs"></div>
 <section class="next"><small>Sıradaki vakit</small><div id="nn"></div><div id="cd"></div></section>
 <ul id="list"></ul>
-<div class="row"><button id="nt" style="flex:1">🔔 Bildirimleri aç</button><button id="sh" style="flex:1">↗ Paylaş</button></div>
-<p class="note" id="nm">[Sürüm 3] Dünyadaki tüm şehir ve Türkiye’deki ilçeler aranabilir (arama internet ister). Vakitler konumunuza göre cihazda hesaplanır (Diyanet’e göre ±1–3 dk fark olabilir). Bildirimler, uygulama açıkken gelir. Telefona kurmak için tarayıcı menüsünden “Ana ekrana ekle” seçin.</p>
+<div id="nm"></div>
+<div class="two"><button id="nt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 21h4"/></svg><span id="ntl">Bildirimleri aç</span></button><button id="sh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M8 7l4-4 4 4M6 11H5v9h14v-9h-1"/></svg><span id="shl">Paylaş</span></button></div>
+<button class="ev" id="evc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3v4M16 3v4"/><path d="M14.5 17a3.5 3.5 0 1 1-1.8-6.5 2.8 2.8 0 0 0 1.8 6.5z"/></svg><div class="c"><div class="lb" id="evl">YAKLAŞAN DİNİ GÜNLER</div><div class="nn" id="evn"></div><div class="m" id="evd"></div><div class="m" id="evs"></div></div><span class="pill" id="evp"></span></button>
 </main>
+<div id="dv"><div class="dvi"><button id="bk" style="height:40px">‹ Geri</button><h2>Dini Günler</h2><div id="dvl"></div></div></div>
 <script>
 const TR="Europe/Istanbul";
 const T="Adana,37,35.3;Adıyaman,37.8,38.3;Afyonkarahisar,38.8,30.5;Ağrı,39.7,43;Aksaray,38.4,34;Amasya,40.7,35.8;Ankara,39.9,32.9;Antalya,36.9,30.7;Ardahan,41.1,42.7;Artvin,41.2,41.8;Aydın,37.8,27.8;Balıkesir,39.6,27.9;Bartın,41.6,32.3;Batman,37.9,41.1;Bayburt,40.3,40.2;Bilecik,40.1,30;Bingöl,38.9,40.5;Bitlis,38.4,42.1;Bolu,40.7,31.6;Burdur,37.7,30.3;Bursa,40.2,29.1;Çanakkale,40.1,26.4;Çankırı,40.6,33.6;Çorum,40.5,34.9;Denizli,37.8,29.1;Diyarbakır,37.9,40.2;Düzce,40.8,31.2;Edirne,41.7,26.6;Elazığ,38.7,39.2;Erzincan,39.8,39.5;Erzurum,39.9,41.3;Eskişehir,39.8,30.5;Gaziantep,37.1,37.4;Giresun,40.9,38.4;Gümüşhane,40.5,39.5;Hakkari,37.6,43.7;Hatay,36.2,36.2;Iğdır,39.9,44;Isparta,37.8,30.6;İstanbul,41,29;İzmir,38.4,27.1;Kahramanmaraş,37.6,36.9;Karabük,41.2,32.6;Karaman,37.2,33.2;Kars,40.6,43.1;Kastamonu,41.4,33.8;Kayseri,38.7,35.5;Kırıkkale,39.8,33.5;Kırklareli,41.7,27.2;Kırşehir,39.1,34.2;Kilis,36.7,37.1;Kocaeli,40.8,29.9;Konya,37.9,32.5;Kütahya,39.4,30;Malatya,38.4,38.3;Manisa,38.6,27.4;Mardin,37.3,40.7;Mersin,36.8,34.6;Muğla,37.2,28.4;Muş,38.7,41.5;Nevşehir,38.6,34.7;Niğde,38,34.7;Ordu,41,37.9;Osmaniye,37.1,36.2;Rize,41,40.5;Sakarya,40.8,30.4;Samsun,41.3,36.3;Siirt,37.9,41.9;Sinop,42,35.2;Sivas,39.7,37;Şanlıurfa,37.2,38.8;Şırnak,37.5,42.5;Tekirdağ,41,27.5;Tokat,40.3,36.6;Trabzon,41,39.7;Tunceli,39.1,39.5;Uşak,38.7,29.4;Van,38.5,43.4;Yalova,40.7,29.3;Yozgat,39.8,34.8;Zonguldak,41.5,31.8".split(";").map(s=>{const a=s.split(",");return{n:a[0],lat:+a[1],lng:+a[2],tz:TR}});
@@ -76,28 +101,82 @@ function calc(l,y,m,d){
  return h.map((x,i)=>isNaN(x)?null:new Date(base+x*36e5+adj[i]*6e4));
 }
 const S=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(k));localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}};
-let loc=S("loc")||ALL.find(c=>c.n==="İstanbul"),favs=S("favs")||[],notify=S("notify")===true,fired={},days=[],nextI=-1;
-function ymd(tz,dt){const p=new Intl.DateTimeFormat("en-CA",{timeZone:tz}).format(dt).split("-");return p.map(Number)}
+let loc=S("loc")||ALL.find(c=>c.n==="İstanbul"),favs=S("favs")||[],notify=S("notify")===true,fired={},days=[[],[]],nextI=-1,lastDay="";
+function ymd(tz,dt){return new Intl.DateTimeFormat("en-CA",{timeZone:tz}).format(dt).split("-").map(Number)}
 const fmt=(t,tz)=>t?t.toLocaleTimeString("tr-TR",{hour:"2-digit",minute:"2-digit",timeZone:tz}):"—";
 const key=c=>c.n+"|"+c.lat.toFixed(2)+"|"+c.lng.toFixed(2);
+const HM=["Muharrem","Safer","Rebiülevvel","Rebiülahir","Cemaziyelevvel","Cemaziyelahir","Recep","Şaban","Ramazan","Şevval","Zilkade","Zilhicce"];
+let hf=null;try{hf=new Intl.DateTimeFormat("en-u-ca-islamic-umalqura-nu-latn",{day:"numeric",month:"numeric",year:"numeric",timeZone:"UTC"})}catch(e){}
+function hijri(y,m,d){try{const p={};hf.formatToParts(new Date(Date.UTC(y,m,d,12))).forEach(x=>p[x.type]=x.value);return p.day+" "+HM[+p.month-1]+" "+p.year}catch(e){return ""}}
+const P=b=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'+b+'</svg>';
+const IC=[
+ P('<path d="M19 14.5A7.5 7.5 0 1 1 9.5 5a6 6 0 0 0 9.5 9.5z"/><path d="M18 2.5l.6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4-1.4-.6 1.4-.6z"/>'),
+ P('<path d="M3 18h18M6.5 18a5.5 5.5 0 0 1 11 0M12 5v3M5.2 10.2 4 9M18.8 10.2 20 9M2.5 14H5M19 14h2.5"/>'),
+ P('<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>'),
+ P('<circle cx="9" cy="8.5" r="2.8"/><path d="M9 3v1M3.5 8.5h1M5 4.6l.7.7M13 4.6l-.7.7"/><path d="M7 20h10.2a3.4 3.4 0 0 0 .3-6.8A5 5 0 0 0 8 12.6 3.7 3.7 0 0 0 7 20z"/>'),
+ P('<path d="M3 18h18M6.5 18a5.5 5.5 0 0 1 11 0M12 5v4M10 7.2l2 2 2-2M2.5 14H5M19 14h2.5"/>'),
+ P('<path d="M19.5 14.5A8 8 0 1 1 9.5 4.5a6.5 6.5 0 0 0 10 10z"/>')
+];
+// Diyanet 2026-2027 dini günler takvimi: [başlangıç, bitiş, ad, açıklama, kandil/gece mi]
+const EV=[
+["2026-12-10","","Regaib Kandili","Üç ayların başlangıcı",1],
+["2027-01-04","","Miraç Kandili","Miraç gecesi",1],
+["2027-01-22","","Berat Kandili","Af ve mağfiret gecesi",1],
+["2027-02-08","","Ramazan Başlangıcı","İlk oruç",0],
+["2027-03-05","","Kadir Gecesi","Bin aydan hayırlı gece",1],
+["2027-03-08","","Ramazan Bayramı Arefesi","Bayram öncesi gün",0],
+["2027-03-09","2027-03-11","Ramazan Bayramı","3 gün sürer",0],
+["2027-05-15","","Kurban Bayramı Arefesi","Bayram öncesi gün",0],
+["2027-05-16","2027-05-19","Kurban Bayramı","4 gün sürer",0],
+["2027-06-06","","Hicri Yılbaşı","1 Muharrem 1449",0],
+["2027-06-15","","Aşure Günü","10 Muharrem",0],
+["2027-08-13","","Mevlid Kandili","Peygamberimizin doğum günü",1],
+["2027-11-29","","Üç Aylar Başlangıcı","Recep ayının ilk günü",0],
+["2027-12-02","","Regaib Kandili","Üç ayların ilk kandili",1],
+["2027-12-24","","Miraç Kandili","Miraç gecesi",1]
+];
+const dl=(ms,o)=>new Date(ms).toLocaleDateString("tr-TR",Object.assign({timeZone:"UTC"},o));
+function evList(){
+ const [y,m,d]=ymd(loc.tz,new Date()),t=Date.UTC(y,m-1,d);
+ return EV.map(e=>{const s=Date.parse(e[0]+"T00:00:00Z"),en=e[1]?Date.parse(e[1]+"T00:00:00Z"):s;
+  let ds=dl(s,{day:"numeric",month:"long",year:"numeric",weekday:"long"});
+  if(en!==s)ds=new Date(s).getUTCDate()+"–"+dl(en,{day:"numeric",month:"long",year:"numeric"});
+  return{n:e[2],desc:e[3],k:e[4],ds,diff:Math.round((s-t)/864e5),on:s<=t&&t<=en,en}}).filter(e=>e.en>=t);
+}
+function pill(e){return e.on?(e.k?"Bu akşam":"Bugün"):e.diff===1?"Yarın":e.diff+" gün kaldı"}
+function renderEv(){
+ const L=evList(),f=L[0],c=$("evc");
+ if(!f){$("evl").textContent="DİNİ GÜNLER";$("evn").textContent="Takvim güncel değil";$("evd").textContent="";$("evp").textContent="";$("dvl").innerHTML="";return}
+ c.classList.toggle("today",f.on);
+ $("evl").textContent=f.on?"BUGÜN":"YAKLAŞAN DİNİ GÜNLER";
+ $("evn").textContent=f.n;$("evd").textContent=f.ds;$("evs").textContent=f.desc;$("evp").textContent=pill(f);
+ $("dvl").innerHTML=L.map(e=>'<div class="er'+(e.on?" today":"")+'"><div><b>'+e.n+'</b><div class="m">'+e.ds+'</div><div class="m">'+e.desc+'</div></div><span class="pill">'+pill(e)+'</span></div>').join("");
+}
 function build(){
  const now=new Date(),[y,m,d]=ymd(loc.tz,now),t0=calc(loc,y,m-1,d),n1=new Date(Date.UTC(y,m-1,d+1)),t1=calc(loc,n1.getUTCFullYear(),n1.getUTCMonth(),n1.getUTCDate());
- days=[t0,t1];$("loc").textContent=loc.n;
- $("date").textContent=now.toLocaleDateString("tr-TR",{weekday:"long",day:"numeric",month:"long",year:"numeric",timeZone:loc.tz});
+ days=[t0,t1];lastDay=y+"-"+m+"-"+d;
+ $("loc").textContent=loc.n;
+ const h=hijri(y,m-1,d);
+ $("dt").textContent=now.toLocaleDateString("tr-TR",{weekday:"long",day:"numeric",month:"long",year:"numeric",timeZone:loc.tz}).replace(/^(.*\d{4}) (\S+)$/,"$1 $2")+(h?" - "+h:"");
  const all=[...t0,...t1];nextI=all.findIndex(t=>t&&t>now);
- $("list").innerHTML=NAMES.map((n,i)=>`<li class="${nextI===i?"on":""}"><span>${n}</span><span>${fmt(t0[i],loc.tz)}</span></li>`).join("");
- $("fav").textContent=favs.some(f=>key(f)===key(loc))?"★":"☆";
- $("favs").innerHTML="";favs.forEach(f=>{const b=document.createElement("button");b.className="chip"+(key(f)===key(loc)?" on":"");b.textContent=f.n;b.onclick=()=>setLoc(f);$("favs").appendChild(b)});
- $("nt").textContent=notify?"🔔 Bildirimler açık":"🔕 Bildirimleri aç";
+ $("list").innerHTML=NAMES.map((n,i)=>'<li class="'+(nextI===i?"on":"")+'"><span class="l">'+IC[i]+n+'</span><span>'+fmt(t0[i],loc.tz)+'</span></li>').join("");
+ const isF=favs.some(f=>key(f)===key(loc));$("fav").classList.toggle("on",isF);
+ $("favs").innerHTML="";favs.forEach(f=>{const b=document.createElement("button");b.className="chip"+(key(f)===key(loc)?" on":"");b.textContent=f.n.split(",")[0];b.onclick=()=>setLoc(f);$("favs").appendChild(b)});
+ $("ntl").textContent=notify?"Bildirimler açık":"Bildirimleri aç";
+ renderEv();
 }
 function tick(){
- const now=new Date(),all=[...days[0],...days[1]];
- if(nextI<0||(all[nextI]&&all[nextI]<=now))build();
- const t=all[nextI];if(t){const s=Math.max(0,Math.round((t-now)/1e3)),p=v=>String(v).padStart(2,"0");$("nn").textContent=NAMES[nextI%6]+" · "+fmt(t,loc.tz);$("cd").textContent=p(Math.floor(s/3600))+":"+p(Math.floor(s/60)%60)+":"+p(s%60)}
+ const now=new Date();let all=[...days[0],...days[1]];
+ const [y,m,d]=ymd(loc.tz,now);
+ if(lastDay!==y+"-"+m+"-"+d||nextI<0||(all[nextI]&&all[nextI]<=now)){build();all=[...days[0],...days[1]]}
+ const t=all[nextI];
+ if(t){const s=Math.max(0,Math.round((t-now)/1e3)),p=v=>String(v).padStart(2,"0");$("nn").textContent=NAMES[nextI%6]+" · "+fmt(t,loc.tz);$("cd").textContent=p(Math.floor(s/3600))+":"+p(Math.floor(s/60)%60)+":"+p(s%60)}
  if(notify)all.forEach((t,i)=>{if(t&&now>=t&&now-t<9e4&&!fired[+t]){fired[+t]=1;ping(NAMES[i%6]+" vakti girdi",loc.n+" · "+fmt(t,loc.tz))}});
 }
 function ping(a,b){try{navigator.vibrate&&navigator.vibrate([300,100,300]);if(navigator.serviceWorker&&navigator.serviceWorker.ready){navigator.serviceWorker.ready.then(r=>r.showNotification(a,{body:b})).catch(()=>new Notification(a,{body:b}))}else new Notification(a,{body:b})}catch(e){try{new Notification(a,{body:b})}catch(_){}}}
-function setLoc(c){loc=c;S("loc",c);fired={};build();tick()}
+function setLoc(c){loc=c;S("loc",c);fired={};$("nm").textContent="";build();tick()}
+$("evc").onclick=()=>$("dv").classList.add("on");
+$("bk").onclick=()=>$("dv").classList.remove("on");
 async function rev(la,ln){try{const j=await(await fetch("https://api.bigdatacloud.net/data/reverse-geocode-client?localityLanguage=tr&latitude="+la+"&longitude="+ln)).json();const a=[j.locality||j.city,j.principalSubdivision].filter((x,i,r)=>x&&r.indexOf(x)===i);return a.length?a.join(", "):null}catch(e){return null}}
 function gps(){
  $("loc").textContent="Konum aranıyor…";
@@ -128,7 +207,7 @@ $("nt").onclick=async()=>{
  if(r==="granted"){notify=true;S("notify",true);ping("Bildirimler açıldı","Vakit girince haber vereceğim.")}else $("nm").textContent="Bildirim izni verilmedi.";
  build();
 };
-$("sh").onclick=async()=>{const u=location.href,d={title:"Ezan Vakti",text:"Ezan Vakti uygulaması",url:u};try{if(navigator.share)await navigator.share(d);else{await navigator.clipboard.writeText(u);$("sh").textContent="✓ Bağlantı kopyalandı"}}catch(e){}};
+$("sh").onclick=async()=>{const u=location.href,d={title:"Ezan Vakti",text:"Ezan Vakti uygulaması",url:u};try{if(navigator.share)await navigator.share(d);else{await navigator.clipboard.writeText(u);$("shl").textContent="✓ Bağlantı kopyalandı"}}catch(e){}};
 build();tick();setInterval(tick,1e3);
 if(!S("loc"))gps();
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js?v=3').catch(()=>{});
